@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Voice training: source recordings, downloaded trainer, work files, results
+training/datasets/
+training/.hf_dataset/
+training/.applio/
+training/runs/
+training/output/
+
+# Secrets
+.env
