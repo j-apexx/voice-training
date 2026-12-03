@@ -15,6 +15,7 @@ training/.hf_dataset/
 training/.applio/
 training/runs/
 training/output/
+windows-meeting-vc/model-files/
 
 # Secrets
 .env
