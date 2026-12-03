@@ -3,34 +3,38 @@
 This folder helps stage this project's exported RVC model and connect it to a
 Windows meeting app. It does not install third-party software or audio drivers.
 
-## 1. Get the exported model
+## 1. Download the exported model
 
-Training must finish and export both files:
+After training finishes, its upload stage sends both files to the Hugging Face
+model repo configured by `HF_MODEL_REPO` in `training/.env`:
 
-- `training/output/voice/voice.pth`
-- `training/output/voice/voice.index`
+- `voice.pth`
+- `voice.index`
 
-The current training run has not produced these files yet. When they are ready,
-copy the pair to the Windows PC using a private transfer method you trust. If
-the Windows PC has this repository and the files are in the default output
-folder, skip the copy.
-
-From PowerShell at the repository root, stage the pair for import:
+On the Windows PC, set `HF_MODEL_REPO` and (for a private repo) `HF_TOKEN` in
+the environment, or configure them in `training/.env`. The token needs read
+access to the model repo. Then run from PowerShell at the repository root:
 
 ```powershell
 .\windows-meeting-vc\Prepare-VoiceModel.ps1
 ```
 
-By default, the script copies the files into
-`windows-meeting-vc\model-files\`. For another source folder:
+The script downloads both files from the repo's `main` branch into
+`windows-meeting-vc\model-files\`. Alternatively, specify a repo directly:
+
+```powershell
+.\windows-meeting-vc\Prepare-VoiceModel.ps1 -ModelRepository "your-username/your-model"
+```
+
+For a local copy of the exported files instead, pass its folder explicitly:
 
 ```powershell
 .\windows-meeting-vc\Prepare-VoiceModel.ps1 -SourceDirectory "C:\Users\me\Downloads\voice"
 ```
 
 An occupied destination is left untouched unless `-Force` is specified. The
-script prints SHA-256 hashes so the copied files can be checked against their
-source. The staging folder is git-ignored.
+script prints SHA-256 hashes for the staged files. The staging folder is
+git-ignored.
 
 ## 2. Install a Windows RVC client
 
